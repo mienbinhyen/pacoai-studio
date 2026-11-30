@@ -12,7 +12,31 @@ Cần **Node.js 18 trở lên**, không cần cài thêm thư viện. Nên chạ
 
 ---
 
-## 1. Cài lần đầu (trên máy chủ)
+## 0. TẢI LÊN VULTR BẰNG 1 LỆNH (từ máy Windows)
+
+Làm một lần trên máy Windows:
+1. Tải thư mục `dang-tu-dong` về máy, ví dụ vào `F:\3. DỰ ÁN VIDEO\dang-tu-dong`.
+2. Sao chép `.env.example` thành `.env`, rồi dán mã Trang Facebook vào. File này chỉ nằm trên máy Ông và máy chủ.
+3. Bấm đúp `tai-len-vultr.bat`. Lần đầu chương trình tự tạo `vultr.conf`; Ông mở file đó, kiểm tra HOST/USER (mặc định `root@pacoai.duongdenbinhyen.com`) rồi bấm lại.
+
+Từ đó về sau chỉ cần **1 lệnh** (gõ trong PowerShell tại thư mục này):
+
+| Muốn làm gì | Lệnh |
+|---|---|
+| Cập nhật chương trình lên máy chủ + kiểm tra mã | `.\tai-len-vultr.ps1` (hoặc bấm đúp `tai-len-vultr.bat`) |
+| Tải video bài 13–17 lên + xem trước lịch | `.\tai-len-vultr.ps1 -Bai 13-17 -BatDau 2026-12-16` |
+| Tải lên + **ĐĂNG THẬT** (hẹn giờ) | `.\tai-len-vultr.ps1 -Bai 13-17 -BatDau 2026-12-16 -Dang` |
+| Lần sau, nối tiếp lịch cũ | `.\tai-len-vultr.ps1 -Bai 18-22 -Dang` |
+
+- **Lấy video:** chương trình tự lấy đủ file C, B, P theo số bài trong thư mục `THU_MUC_VIDEO`, ghi trong `vultr.conf`. Mặc định là `TRIET-LY\1-DA-DUYET`.
+- **Tùy chọn thêm:**
+  - `-Gio 20:15`: chọn giờ đăng của bài đầu tiên.
+  - `-NenTang tat-ca`: đăng lên mọi nền tảng đã gắn API.
+- **Đăng nhập SSH:** lệnh dùng `ssh` và `scp` có sẵn trên Windows 10/11, và sẽ hỏi mật khẩu máy chủ nếu chưa cài khóa SSH.
+
+---
+
+## 1. Cài lần đầu (thủ công, nếu không dùng lệnh ở mục 0)
 
 1. Chép cả thư mục `dang-tu-dong` lên máy chủ (WinSCP), ví dụ vào `/root/dang-tu-dong`.
 2. Trong thư mục đó, sao chép `.env.example` thành `.env`, rồi điền:
@@ -110,6 +134,9 @@ dang-tu-dong/
 │   ├── facebook.js    # Reels Graph API (chạy được)
 │   ├── youtube.js     # YouTube Data API v3 (cổng để sẵn)
 │   └── tiktok.js      # TikTok Content Posting API (cổng để sẵn)
+├── tai-len-vultr.ps1  # 1 lệnh: chép lên Vultr + tải video + đăng
+├── tai-len-vultr.bat  # bấm đúp để chạy file trên
+├── vultr.conf.example # mẫu thông tin máy chủ
 ├── test/              # máy chủ giả lập + bài kiểm tra
 ├── .env.example       # mẫu cấu hình
 └── README.md

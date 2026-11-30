@@ -1,0 +1,9 @@
+# Sao chép thành "vultr.conf" (cùng thư mục) rồi điền. File này không đưa lên GitHub.
+# Máy chủ Vultr của PACOAI
+HOST=pacoai.duongdenbinhyen.com
+USER=root
+PORT=22
+# Thư mục chương trình trên máy chủ
+DIR=/root/dang-tu-dong
+# Thư mục video đã duyệt trên máy Ông (lấy file C/B/P theo số bài)
+THU_MUC_VIDEO=F:\3. DỰ ÁN VIDEO\06-VIDEO-HOAN-THIEN\TRIET-LY\1-DA-DUYET
