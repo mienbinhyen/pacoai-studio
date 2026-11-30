@@ -1,0 +1,7 @@
+.env
+hang-doi/
+da-dang/
+trang-thai-*.json
+trang-thai-*.json.tmp
+nhat-ky.log
+node_modules/
